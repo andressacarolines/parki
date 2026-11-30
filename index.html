@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saída Livre</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><h1>Saída Livre</h1><p class="mut">Tire o carro vermelho do estacionamento movendo os que estão no caminho.</p></header>
+<div class="row" id="levels" aria-label="Fases"></div>
+<div class="hud"><div>Movimentos<b id="n">0</b></div><div>Mínimo possível<b id="min">-</b></div><div>Tempo<b id="t">0:00</b></div></div>
+<div id="wrap"><div id="board"><div id="gate"></div></div><div id="arrow">➜</div></div>
+<p id="msg" role="status"></p>
+<div class="row" id="acoes"><button id="undo">Desfazer</button><button id="reset">Reiniciar</button><button id="hint">Dica</button><button id="next">Próxima fase</button></div>
+<details><summary>Como jogar</summary><ul>
+<li>Arraste um carro com o dedo ou o mouse. Cada carro só anda para a frente e para trás.</li>
+<li>Carros não pulam nem atravessam outros carros.</li>
+<li>Arrastar um carro uma vez conta 1 movimento, em qualquer distância.</li>
+<li>No teclado: Tab escolhe o carro e as setas movem uma casa.</li></ul></details>
+<details><summary>A lógica por trás (para apresentar)</summary><ul>
+<li><b>Estado:</b> a posição de todos os carros em um momento. O pátio é uma grade 6 × 6.</li>
+<li><b>Regra:</b> um carro só se move se as casas do caminho estiverem livres.</li>
+<li><b>Decomposição:</b> para o vermelho sair, veja quem o bloqueia, depois quem bloqueia o bloqueador.</li>
+<li><b>Algoritmo:</b> o botão Dica usa busca em largura (BFS). O computador testa todos os estados com 1 movimento, depois com 2, e assim por diante. O primeiro caminho que chega à saída é o mais curto.</li></ul></details>
+</main>
+<div id="festa" role="dialog" aria-modal="true" aria-labelledby="titulo" hidden>
+<canvas id="fogos" aria-hidden="true"></canvas>
+<div id="cartao">
+<h2 id="titulo">Parabéns, você venceu!</h2>
+<p id="resumo"></p>
+<button id="caixa" aria-label="Abrir a caixa do prêmio"><svg viewBox="0 0 200 200">
+<rect x="35" y="90" width="130" height="95" rx="6" fill="#e5332a"/><rect x="87" y="90" width="26" height="95" fill="#ffc928"/>
+<g id="tampa"><rect x="25" y="65" width="150" height="32" rx="6" fill="#ff5248"/><rect x="87" y="65" width="26" height="32" fill="#ffc928"/>
+<path d="M100 65C60 15 30 50 62 62ZM100 65C140 15 170 50 138 62Z" fill="#ffc928" stroke="#e0a800" stroke-width="4"/></g></svg></button>
+<p id="toque">Toque na caixinha para ver o seu prêmio</p>
+<div id="premio" role="status" hidden>
+<svg id="taca" viewBox="0 0 100 100" aria-hidden="true"><path d="M28 10H72V35Q72 60 50 62Q28 60 28 35Z M44 60H56V76H44Z M30 76H70V90H30Z" fill="#7a4b00"/><path d="M28 18H14Q12 44 34 46M72 18H86Q88 44 66 46" fill="none" stroke="#7a4b00" stroke-width="7"/></svg>
+<span>Seu prêmio</span><b id="nomepremio"></b><span id="detalhe"></span></div>
+<button id="fechar">Jogar de novo</button>
+</div></div>
+<script src="script.js"></script>
+</body>
+</html>

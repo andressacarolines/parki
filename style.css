@@ -1,0 +1,47 @@
+body{margin:0}
+/* layout: placar em cima, pátio no centro, controles e explicação abaixo. Mundo único: asfalto e pintura de rua */
+:root{--bg:#23272e;--lot:#3a404a;--line:#8b93a1;--fg:#f4f2ea;--mut:#b8bec9;--yellow:#ffc928;--red:#e5332a;color-scheme:dark;
+--disp:"Arial Black","Segoe UI Black",Impact,sans-serif;--body:system-ui,"Segoe UI",Roboto,sans-serif}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px}
+main{overflow:hidden;max-width:520px;margin:auto;padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+h1{font-family:var(--disp);color:var(--yellow);margin:0;font-size:2.2rem;text-transform:uppercase}
+p{margin:0;line-height:1.5}.mut{color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 1rem var(--body);background:var(--lot);color:var(--fg);border:2px solid transparent;border-radius:8px;padding:9px 14px;cursor:pointer}
+button:hover{border-color:var(--line)}button:focus-visible,.car:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button[aria-pressed=true]{background:var(--yellow);color:#1b1b1b}button:disabled{opacity:.4;cursor:default}
+.hud{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;gap:8px}.hud b{display:block;font:1.5rem var(--disp)}
+#wrap{position:relative;padding-right:7%}
+#board{position:relative;aspect-ratio:1;background-color:var(--lot);border:4px solid var(--line);border-radius:10px;touch-action:none;
+background-image:linear-gradient(90deg,#ffffff22 2px,transparent 2px),linear-gradient(#ffffff22 2px,transparent 2px);background-size:calc(100%/6) calc(100%/6)}
+#gate{position:absolute;right:-4px;top:calc(100%/3);height:calc(100%/6);width:4px;background:var(--yellow)}
+#arrow{position:absolute;right:0;top:calc(100% * 2.5 / 6);transform:translateY(-50%);font:1.6rem var(--disp);color:var(--yellow)}
+.car{position:absolute;padding:4px;cursor:grab;transition:left .15s,top .15s;border-radius:12px}
+.car svg{display:block;width:100%;height:100%}.car.drag{transition:none;cursor:grabbing;z-index:2}
+.car.hint svg{animation:pisca .6s 4 alternate}@keyframes pisca{to{filter:brightness(1.8) drop-shadow(0 0 8px #fff)}}
+.car.out{transition:left .8s ease-in}
+#msg{min-height:3em}
+details{background:var(--lot);border-radius:8px;padding:10px 14px}summary{cursor:pointer;font-weight:700}li{margin-block:6px;line-height:1.45}
+#festa{position:fixed;inset:0;z-index:20;background:#12151af2;overflow:auto;display:flex;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
+#fogos{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#cartao{margin:auto;width:100%;min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:420px;position:relative}
+#cartao h2{font:clamp(1.7rem,8vw,2.6rem) var(--disp);color:var(--yellow);margin:0;text-transform:uppercase}
+#caixa{background:none;border:0;padding:0;width:min(230px,60vw,40vh)}#caixa:hover{border:0}
+#caixa svg{display:block;width:100%;overflow:visible;animation:chama 1.4s ease-in-out infinite}
+#tampa{transition:transform .6s,opacity .6s;transform-origin:100px 70px}
+@keyframes chama{0%,60%,100%{transform:rotate(0)}68%,84%{transform:rotate(-6deg)}76%,92%{transform:rotate(6deg)}}
+#festa.aberta #caixa{width:min(120px,30vw,18vh);cursor:default}#festa.aberta #caixa svg{animation:none}
+#festa.aberta #tampa{transform:translateY(-55px) rotate(-18deg);opacity:0}
+#premio{background:var(--yellow);color:#1b1b1b;border-radius:14px;padding:18px 20px;animation:surge .5s ease-out}
+#premio b{display:block;font:clamp(1.4rem,7vw,2rem) var(--disp);margin-block:6px}
+#taca{width:90px;display:block;margin:auto}
+@keyframes surge{from{transform:scale(.3);opacity:0}}
+@media(max-width:480px){
+ main{gap:10px;padding-block:12px}h1{font-size:1.8rem}
+ #levels{display:grid;grid-template-columns:repeat(3,1fr)}
+ #acoes{display:grid;grid-template-columns:1fr 1fr}
+ button{min-height:44px}.hud b{font-size:1.2rem}.hud{font-size:.85rem}.car{padding:2px}
+}
+@media(orientation:landscape) and (max-height:500px){#cartao{gap:6px}#cartao h2{font-size:1.4rem}#taca{width:40px}#premio{padding:8px 16px}#premio b{font-size:1.3rem}#festa.aberta #caixa{display:none}#wrap{width:min(100%,88vh);margin-inline:auto}}
+@media(prefers-reduced-motion:reduce){#caixa svg,#premio{animation:none}.car,.car.out{transition:none}.car.hint svg{animation-duration:1.2s}}
