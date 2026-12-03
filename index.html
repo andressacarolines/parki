@@ -3,28 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#23272e">
 <title>Saída Livre</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
-<header><h1>Saída Livre</h1><p class="mut">Tire o carro vermelho do estacionamento movendo os que estão no caminho.</p></header>
-<div class="row" id="levels" aria-label="Fases"></div>
-<div class="hud"><div>Movimentos<b id="n">0</b></div><div>Mínimo possível<b id="min">-</b></div><div>Tempo<b id="t">0:00</b></div></div>
-<div id="wrap"><div id="board"><div id="gate"></div></div><div id="arrow">➜</div></div>
+<header>
+<div class="titulo"><h1>Saída Livre</h1><div class="ferr"><span class="chip" id="total" title="Estrelas conquistadas">★ 0/0</span><button id="som" aria-pressed="true" aria-label="Som ligado" title="Som">🔊</button></div></div>
+<p class="mut">Tire o carro vermelho do estacionamento movendo os que estão no caminho.</p>
+</header>
+<div id="nav">
+<button id="ant" aria-label="Fase anterior">◀</button>
+<button id="abremapa" aria-haspopup="dialog" title="Ver todas as fases"><b id="fnome">Fase 1</b><small id="fmundo">Aquecimento</small></button>
+<button id="prox" aria-label="Próxima fase">▶</button>
+</div>
+<div class="hud"><div>Movimentos<b id="n">0</b></div><div title="Movimentos para ganhar 3 estrelas">3 ★ até<b id="par">-</b></div><div title="Menor número de movimentos possível">Mínimo<b id="min">-</b></div><div>Tempo<b id="t">0:00</b></div></div>
+<div id="wrap">
+<div id="board"><div id="gate"></div></div>
+<div id="arrow">➜</div>
+<div id="vitoria" role="dialog" aria-labelledby="vtitulo" hidden>
+<h2 id="vtitulo">Fase concluída!</h2>
+<div id="estrelas" aria-hidden="true"><span style="--k:0">★</span><span style="--k:1">★</span><span style="--k:2">★</span></div>
+<p id="vtexto"></p>
+<p id="vextra" class="mut"></p>
+<div class="vbotoes"><button id="vprox" class="primario">Próxima fase ➜</button><button id="vrep">Repetir</button><button id="vmapa">Fases</button></div>
+</div>
+</div>
 <p id="msg" role="status"></p>
-<div class="row" id="acoes"><button id="undo">Desfazer</button><button id="reset">Reiniciar</button><button id="hint">Dica</button><button id="next">Próxima fase</button></div>
+<div class="row" id="acoes"><button id="undo">Desfazer</button><button id="reset">Reiniciar</button><button id="hint">Dica</button></div>
 <details><summary>Como jogar</summary><ul>
 <li>Arraste um carro com o dedo ou o mouse. Cada carro só anda para a frente e para trás.</li>
 <li>Carros não pulam nem atravessam outros carros.</li>
 <li>Arrastar um carro uma vez conta 1 movimento, em qualquer distância.</li>
-<li>No teclado: Tab escolhe o carro e as setas movem uma casa.</li></ul></details>
+<li>No teclado: Tab escolhe o carro e as setas movem uma casa.</li>
+<li><b>Estrelas:</b> quanto menos movimentos, mais estrelas. O quadro "3 ★ até" mostra a meta. Usar a Dica limita a fase a 2 estrelas.</li>
+<li><b>Progresso:</b> concluir uma fase libera a próxima. Seu progresso fica salvo neste aparelho. Toque no nome da fase para ver o mapa.</li></ul></details>
 <details><summary>A lógica por trás (para apresentar)</summary><ul>
 <li><b>Estado:</b> a posição de todos os carros em um momento. O pátio é uma grade 6 × 6.</li>
 <li><b>Regra:</b> um carro só se move se as casas do caminho estiverem livres.</li>
 <li><b>Decomposição:</b> para o vermelho sair, veja quem o bloqueia, depois quem bloqueia o bloqueador.</li>
-<li><b>Algoritmo:</b> o botão Dica usa busca em largura (BFS). O computador testa todos os estados com 1 movimento, depois com 2, e assim por diante. O primeiro caminho que chega à saída é o mais curto.</li></ul></details>
+<li><b>Algoritmo:</b> o botão Dica usa busca em largura (BFS). O computador testa todos os estados com 1 movimento, depois com 2, e assim por diante. O primeiro caminho que chega à saída é o mais curto.</li>
+<li><b>Geração das fases:</b> as fases avançadas foram criadas por um programa. Ele embaralha os carros, mede com a BFS o mínimo de movimentos e só guarda os tabuleiros que ficam cada vez mais difíceis.</li></ul></details>
 </main>
+
+<div id="mapa" role="dialog" aria-modal="true" aria-labelledby="mapatitulo" hidden>
+<div id="mapacard">
+<div class="titulo"><h2 id="mapatitulo">Escolha a fase</h2><button id="fechamapa" aria-label="Fechar">✕</button></div>
+<p id="rank" class="mut"></p>
+<div id="mundos"></div>
+<p id="mapamsg" role="status"></p>
+</div></div>
+
 <div id="festa" role="dialog" aria-modal="true" aria-labelledby="titulo" hidden>
 <canvas id="fogos" aria-hidden="true"></canvas>
 <div id="cartao">
